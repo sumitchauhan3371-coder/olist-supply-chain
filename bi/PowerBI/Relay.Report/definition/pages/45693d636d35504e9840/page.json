@@ -1,0 +1,66 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "45693d636d35504e9840",
+  "displayName": "Delivery risk",
+  "width": 1280,
+  "height": 800,
+  "displayOption": "FitToPage",
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F3F6FB'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "519055a10df5595cb23e",
+      "target": "79929aeafc2d59baa391",
+      "type": "NoFilter"
+    },
+    {
+      "source": "519055a10df5595cb23e",
+      "target": "8d81ab9e1d9d5ce8b174",
+      "type": "NoFilter"
+    },
+    {
+      "source": "519055a10df5595cb23e",
+      "target": "4bd8375f752f5585b33a",
+      "type": "NoFilter"
+    },
+    {
+      "source": "4bd8375f752f5585b33a",
+      "target": "79929aeafc2d59baa391",
+      "type": "NoFilter"
+    },
+    {
+      "source": "4bd8375f752f5585b33a",
+      "target": "8d81ab9e1d9d5ce8b174",
+      "type": "NoFilter"
+    },
+    {
+      "source": "4bd8375f752f5585b33a",
+      "target": "519055a10df5595cb23e",
+      "type": "NoFilter"
+    }
+  ]
+}

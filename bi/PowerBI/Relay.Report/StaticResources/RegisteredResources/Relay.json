@@ -1,0 +1,19 @@
+{
+  "name": "Relay",
+  "dataColors": [
+    "#215BD8",
+    "#E87430",
+    "#EF765D",
+    "#5285D7",
+    "#D59926",
+    "#9172CC",
+    "#009DB7",
+    "#637198"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#17213C",
+  "tableAccent": "#215BD8",
+  "good": "#E87430",
+  "neutral": "#DC961A",
+  "bad": "#CE4F49"
+}
