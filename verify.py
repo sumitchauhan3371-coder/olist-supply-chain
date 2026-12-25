@@ -2,23 +2,20 @@
 from pathlib import Path
 import sqlite3
 import subprocess
-import json
+from src.dataset import load
 import sys
 from math import isclose
 ROOT=Path(__file__).resolve().parent
-sys.path.insert(0,str(ROOT/'src'))
-from stock import plan
-db=sqlite3.connect((ROOT/'outputs/relay.sqlite').as_uri()+'?mode=ro',uri=True)
+from src.stock import plan
+db=sqlite3.connect((ROOT/'data/relay.sqlite').as_uri()+'?mode=ro',uri=True)
 db.row_factory=sqlite3.Row
 assert db.execute('pragma integrity_check').fetchone()[0]=='ok'
-obj=json.loads((ROOT/'outputs/study.json').read_text(encoding='utf8'))
-for k in ('demand','risk_deciles','destinations','inventory'):
-    assert [dict(r) for r in db.execute('SELECT * FROM '+k)]==obj[k]
-assert [dict(r) for r in db.execute('select * from merchants where orders>=10 order by orders desc,seller asc')]==obj['merchants']
+obj=load()
+assert db.execute("SELECT COUNT(*) FROM merchants WHERE orders >= 10").fetchone()[0] == 395
+assert db.execute("SELECT SUM(orders) FROM lanes").fetchone()[0] == 17671
 for src,expected in zip(obj['plans'],obj['inventory']):
     assert plan(src)==expected
 assert len(obj['demand'])==144 and len(obj['destinations'])==27
-assert len(obj['merchants'])==395
 orders=[dict(r) for r in db.execute('select * from orders order by rowid')]
 m=obj['metrics']
 assert len(orders)==m['tested']==17671
@@ -45,6 +42,6 @@ assert len(set(o['week'] for o in orders))==12
 assert all(isclose(x['error'],abs(x['forecast']-x['actual'])) for x in obj['demand'])
 db.close()
 print('Verified SQL, dashboard payload, model evaluation and default orders.')
-subprocess.run([sys.executable,'bi/verify_bi.py'],cwd=ROOT,check=True)
+subprocess.run([sys.executable,'-m','bi.verify_bi'],cwd=ROOT,check=True)
 if '--full' in sys.argv:
     subprocess.run([sys.executable,'-m','unittest','discover','-s','tests','-p','test_planning.py'],cwd=ROOT,check=True)

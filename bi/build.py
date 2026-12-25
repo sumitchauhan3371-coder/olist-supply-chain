@@ -2,13 +2,13 @@
 from pathlib import Path
 import io
 import csv
-import json
+from src.dataset import load
 from .powerbi import make_powerbi
 from .tableau import make_tableau
 
 BI=Path(__file__).resolve().parent
 def build():
-    d=json.loads((BI.parent/'outputs/study.json').read_text(encoding='utf8'))
+    d=load()
     types={'Week':'string','Category':'string','State':'string','Age':'int64','UnitsN':'int64',
            'ForecastN':'double','ErrorN':'double','NaiveErrorN':'double','OrderN':'int64',
            'SavingN':'double','StockN':'int64','OrdersN':'int64','LateN':'int64','ReviewedN':'int64',

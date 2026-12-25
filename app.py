@@ -2,8 +2,9 @@
 import pandas as pd
 import streamlit as st
 
-import ui
-from planning import OUT, forecast_history, load, performance, rank
+from src import ui
+from src.dataset import load
+from src.planning import forecast_history, performance, rank
 from src.stock import allocate, costs, scenarios
 
 BLUE = "#215F9B"
@@ -107,8 +108,10 @@ def partners():
     kind=st.sidebar.selectbox("Breakdown",["Sellers","Routes"])
     source="merchants" if kind=="Sellers" else "lanes"
     minimum=st.sidebar.slider("Minimum orders",1,200,10)
-    origin=st.sidebar.selectbox("Origin",["All"]+sorted(pd.read_csv(OUT/f"{source}.csv").origin.unique()))
-    result=performance(source,minimum,origin)
+    result = performance(source, minimum)
+    origin = st.sidebar.selectbox("Origin", ["All"] + sorted(result.origin.unique()))
+    if origin != "All":
+        result = result[result.origin == origin]
     label="seller" if source=="merchants" else "route"
     find=st.text_input("Filter results",placeholder="S0001" if label=="seller" else "SP to RJ")
     result=result[result[label].str.contains(find.strip(),case=False,regex=False)]

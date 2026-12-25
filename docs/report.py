@@ -1,13 +1,11 @@
 """Plot the saved Olist backtest without needing the original order files."""
-import csv
+from src.dataset import records
 from datetime import date
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
-with (root/"outputs/weekly_forecast.csv").open() as f:
-    rows = list(csv.DictReader(f))
-with (root/"outputs/models.csv").open() as f:
-    errors = {r["model"]: float(r["test"]) for r in csv.DictReader(f)}
+rows = records("weekly_forecast")
+errors = {r["model"]: r["test"] for r in records("models")}
 svg = ['''<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="410" viewBox="0 0 1100 410">
 <title>Weekly Olist demand compared with one-week-ahead forecasts</title>
 <rect width="1100" height="410" rx="16" fill="#11273D"/>

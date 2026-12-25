@@ -2,7 +2,6 @@
 import pandas as pd
 import streamlit as st
 
-INK = "#243750"
 MUTED = "#8192AB"
 GOLD = "#DB792F"
 

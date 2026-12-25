@@ -42,7 +42,7 @@ class Verify(unittest.TestCase):
             path=cls.book.find(".//connection[@class='textscan']")
             cls.csv=z.read(path.get('directory')+'/'+path.get('filename'))
         cls.rows=list(csv.DictReader(io.StringIO(cls.csv.decode('utf8'))))
-        cls.db=sqlite3.connect((ROOT.parent/'outputs/relay.sqlite').as_uri()+'?mode=ro',uri=True)
+        cls.db=sqlite3.connect((ROOT.parent/'data/relay.sqlite').as_uri()+'?mode=ro',uri=True)
         cls.db.row_factory=sqlite3.Row
 
     @classmethod

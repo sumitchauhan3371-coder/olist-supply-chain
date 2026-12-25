@@ -8,4 +8,9 @@ data/raw/
 *.tmp
 .streamlit/secrets.toml
 .pytest_cache/
-/preview.png
+/exports/
+.env
+.DS_Store
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal

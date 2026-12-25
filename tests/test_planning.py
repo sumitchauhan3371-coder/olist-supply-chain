@@ -3,7 +3,8 @@ from itertools import product
 import sqlite3
 from unittest import TestCase
 
-from planning import OUT, forecast_history, load, performance, rank
+from src.dataset import DATA, load
+from src.planning import forecast_history, performance, rank
 from src.stock import allocate, costs, plan, scenarios
 
 
@@ -14,7 +15,7 @@ class Planner(TestCase):
         cls.items=cls.study["plans"]
 
     def test_all_delivery_scores(self):
-        with closing(sqlite3.connect((OUT/"relay.sqlite").as_uri()+"?mode=ro",uri=True)) as db:
+        with closing(sqlite3.connect((DATA/"relay.sqlite").as_uri()+"?mode=ro",uri=True)) as db:
             db.row_factory=sqlite3.Row
             count=0
             for order in db.execute("SELECT * FROM orders"):

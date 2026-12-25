@@ -1,25 +1,22 @@
 """Rebuild the pinned historical study. See README.md for usage."""
-import sys
 import argparse
 from pathlib import Path
+from src.dataset import DATA, ROOT
 import sqlite3
 import json
 import pandas as pd
 
-ROOT=Path(__file__).resolve().parent
-sys.path.insert(0,str(ROOT/'src'))
-from data import OUT, read
-from forecast import demand
-from delivery import deliveries
-from stock import plan
+from src.data import read
+from src.forecast import demand
+from src.delivery import deliveries
+from src.stock import plan
 
 def build(raw):
     items,orders=read(raw)
     d,compare,plans=demand(items,orders)
     deliveries_test,metrics,model=deliveries(items,orders)
     frames=dict(demand=d,orders=deliveries_test,models=compare,inventory=pd.DataFrame(list(map(plan,plans))))
-    OUT.mkdir(exist_ok=True)
-    db=OUT/'relay.tmp'
+    db=DATA/'relay.tmp'
     if db.exists():
         db.unlink()
     con=sqlite3.connect(db)
@@ -27,24 +24,19 @@ def build(raw):
         for k,v in frames.items():
             v.to_sql(k,con,index=False)
         con.executescript((ROOT/'sql/analysis.sql').read_text())
-        for k in ['merchants','destinations','risk_deciles','lanes','weekly_forecast']:
-            frames[k]=pd.read_sql_query('SELECT * FROM '+k,con)
+        eligible,total = con.execute("SELECT SUM(orders >= 10), COUNT(*) FROM merchants").fetchone()
+        destinations = pd.read_sql_query("SELECT * FROM destinations", con)
         con.commit()
     finally:
         con.close()
-    db.replace(OUT/'relay.sqlite')
-    for k,v in frames.items():
-        if k!='orders':
-            v.to_csv(OUT/(k+'.csv'),index=False,lineterminator='\n')
-    payload={k:frames[k].to_dict('records') for k in ['demand','models','destinations','risk_deciles','inventory']}
-    payload['merchants']=frames['merchants'].query('orders>=10').sort_values(['orders','seller'],ascending=[False,True]).to_dict('records')
-    payload.update(metrics=metrics,model=model,plans=plans)
-    (OUT/'study.json').write_text(json.dumps(payload,ensure_ascii=False,allow_nan=False,separators=(',',':'))+'\n',encoding='utf8')
+    db.replace(DATA/'relay.sqlite')
+    payload = dict(metrics=metrics, model=model, plans=plans)
+    (DATA/'study.json').write_text(json.dumps(payload,ensure_ascii=False,allow_nan=False,separators=(',',':'))+'\n',encoding='utf8')
     print(compare.to_string(index=False))
     print(metrics)
-    print('Eligible merchants',len(payload['merchants']),'of',len(frames['merchants']))
+    print('Eligible merchants',eligible,'of',total)
     print(frames['inventory'].round(2).to_string(index=False))
-    print(frames['destinations'].nlargest(5,'orders').to_string(index=False))
+    print(destinations.nlargest(5,'orders').to_string(index=False))
 
 if __name__=='__main__':
     cli=argparse.ArgumentParser()

@@ -15,7 +15,7 @@ Weeks begin on Monday. The analysis excludes the last partial week and sparse ta
 
 The pipeline retains zero-demand category weeks. At each weekly origin it compares the previous week, trailing means of four and eight weeks, and pooled ridge regression. Regression inputs are the four prior observations, trailing means and category indicators scaled by ten. The ridge penalty is 1,500. At each origin, the training sample expands through the preceding week. The selected algorithm stays fixed after validation, while its coefficients update. This is a rolling one-week test, so later forecasts can use earlier realised test weeks.
 
-Weighted absolute percentage error (WAPE) is the sum of absolute category-week errors divided by total actual units. Taking the error of the grand total instead would let offsetting mistakes cancel. See [the benchmark](../outputs/models.csv). The last week had 780 units against a forecast of 1,314. Check source completeness, promotions and operational disruptions before acting on the decline.
+Weighted absolute percentage error (WAPE) is the sum of absolute category-week errors divided by total actual units. Taking the error of the grand total instead would let offsetting mistakes cancel. The `models` table in [the database](../data/relay.sqlite) contains the benchmark scores. The last week had 780 units against a forecast of 1,314. Check source completeness, promotions and operational disruptions before acting on the decline.
 
 ## Inventory optimisation
 
@@ -41,7 +41,7 @@ Each unit takes one slot. For a category with current stock level S, the next un
 
 The logistic classifier uses 64,271 historical orders. Training purchases must precede the first test day by over 60 days. Both delivery and promised dates must already be known before the test. The 17,671 test outcomes use the same delivered, single-seller restrictions. The 60-day gap is a training safeguard only.
 
-Inputs include seller and destination state, same-state indicator, promised days with two hinge terms, log-transformed item value, freight, weight and quantity, and weekend purchase. Actual arrival, carrier timing and historic seller outcomes never enter the model. The complete coefficients are included in [study.json](../outputs/study.json).
+Inputs include seller and destination state, same-state indicator, promised days with two hinge terms, log-transformed item value, freight, weight and quantity, and weekend purchase. Actual arrival, carrier timing and historic seller outcomes never enter the model. The complete coefficients are included in [study.json](../data/study.json).
 
 ROC AUC was 0.694. The highest-scoring tenth included 147 late orders, giving 8.3% precision and 22.0% recall. The average raw probability exceeded observed lateness. Its Brier score (0.0439) was worse than predicting the historical training rate (0.0382). Use the ranking for triage and recalibrate before probability-based decisions. The simulator uses observed test decile rates for context. These are descriptive, not independently validated future probabilities.
 

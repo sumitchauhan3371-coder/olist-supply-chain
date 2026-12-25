@@ -2,7 +2,7 @@
 import numpy as np
 import pandas as pd
 from sklearn.linear_model import Ridge
-from data import START,TEST,VALID,END
+from src.data import START,TEST,VALID,END
 
 def demand(items,orders):
     lines=items.merge(orders[['order_id','week']],on='order_id',validate='many_to_one')

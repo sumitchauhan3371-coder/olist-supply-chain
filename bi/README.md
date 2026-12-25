@@ -20,4 +20,4 @@ Open [Relay.twbx](Tableau/Relay.twbx) directly. The workbook contains the data. 
 
 The same extract contains 144 category-week rows (age 1–12) and 27 destination aggregates (age 13). An age of one denotes the most recent test week. The hypothetical 27 August inventory plan is attached once per category to that row. Delivery metrics use only age 13. To change the simulated plan use the Streamlit planner.
 
-Run `python bi/verify_bi.py` from the root to compare both packages with SQLite. These checks validate structure and values. Native desktop rendering remains to be checked. Back up edits before regenerating files.
+Run `python -m bi.verify_bi` from the root to compare both packages with SQLite. These checks validate structure and values. Native desktop rendering remains to be checked. Back up edits before regenerating files.

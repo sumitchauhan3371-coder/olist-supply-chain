@@ -1,15 +1,9 @@
 """Backtest and delivery calculations for the Relay dashboard."""
-import json
 import math
-from pathlib import Path
 
 import pandas as pd
 
-OUT = Path(__file__).resolve().parent / "outputs"
-
-
-def load():
-    return json.loads((OUT/"study.json").read_text(encoding="utf8"))
+from src.dataset import records
 
 
 def forecast_history(study, category=None, weeks=12):
@@ -55,7 +49,7 @@ def rank(study, order):
 def performance(kind, minimum, origin="All"):
     if kind not in ("lanes","merchants"):
         raise ValueError("Unknown breakdown")
-    frame = pd.read_csv(OUT/f"{kind}.csv")
+    frame = pd.DataFrame(records(kind))
     frame = frame[frame.orders >= minimum].copy()
     if origin != "All":
         frame = frame[frame.origin == origin]

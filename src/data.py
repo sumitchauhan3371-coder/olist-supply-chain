@@ -5,7 +5,6 @@ import hashlib
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT/'outputs'
 START = pd.Timestamp('2017-01-02')
 TEST = pd.Timestamp('2018-06-04')
 VALID = TEST - pd.Timedelta(weeks=12)

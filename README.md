@@ -28,6 +28,10 @@ py -3.12 -m venv .venv
 
 For macOS or Linux, use `python3.12 -m venv .venv` and replace `.venv\Scripts\python` with `.venv/bin/python`. Once installed, the app reads the bundled snapshot locally. No account, API key or data download is needed to explore it. Stop the server with Ctrl+C.
 
+## Export the data
+
+Run `python -m src.dataset` from the project folder to export eight tables covering demand, model comparisons, delivery performance and inventory. The command works offline and replaces matching CSV files in `exports/`. On Windows, use `.venv\Scripts\python -m src.dataset`.
+
 ## Verify the results
 
 Run in the same environment. On Windows, substitute `.venv\Scripts\python` for `python` below.
@@ -39,7 +43,7 @@ python -m unittest discover -s tests -v
 
 ### Browser test
 
-Every GitHub Actions run starts the Streamlit app on localhost and checks that Chrome renders a chart at desktop and phone widths. It downloads the default CSV, checks the number of rows and saves a desktop preview as a workflow artifact. To run this check locally with Chrome installed, run `python -m pip install playwright==1.56.0` and then `python tests/browser_check.py` with port 8501 free.
+GitHub Actions checks the chart at desktop and phone widths and verifies the downloaded CSV row count. To repeat the check with Chrome installed, run `python -m pip install playwright==1.56.0` and then `python tests/browser_check.py` with port 8501 free.
 
 The tests rescore 17,671 orders, check 1,296 individual inventory scenarios by exhaustive search and compare the shared-capacity solution with all splits between two categories at 101 capacity levels.
 
@@ -51,7 +55,7 @@ The tests rescore 17,671 orders, check 1,296 individual inventory scenarios by e
 | Did risk ranking help? | The highest-scoring 1,768 of 17,671 delivered single-seller orders contained 147 of the 669 late deliveries. That is 2.20 times the late rate of a random selection in expectation. |
 | How reliable were the probabilities? | Mean predicted risk was 10.8% versus a 3.8% actual late rate. The interface reports the observed share within each score group. |
 | Where should an analyst investigate? | São Paulo received 405 of 669 late deliveries across 8,134 orders. Start with its high-volume routes. Review the promised window and carrier handoff before assigning responsibility. |
-| Which sellers are represented? | 1,758 sellers have test orders. The interactive scorecard includes 395 with at least ten orders each. The full aggregate is available in the CSV. |
+| Which sellers are represented? | 1,758 sellers have test orders. The interactive scorecard includes 395 with at least ten orders each. Export the complete table with the CSV command below. |
 
 ## A worked inventory scenario
 
@@ -65,8 +69,8 @@ The estimated cost falls from R$4,462 to R$1,875 when 428 units are added immedi
 | --- | --- |
 | [src](src) | Data joins, forecasting, delay model, cost optimiser and shared capacity allocation |
 | [SQL](sql/analysis.sql) | SQLite views for sellers, routes, destination states, score groups and forecast error |
-| [Database](outputs/relay.sqlite) | Feature and result tables with pseudonymous seller keys. Customer IDs and addresses are omitted. |
-| [Outputs](outputs) | Eight CSV extracts and the Streamlit input snapshot |
+| [Database](data/relay.sqlite) | Feature and result tables with pseudonymous seller keys. Customer IDs and addresses are omitted. |
+| [Study](data/study.json) | Delivery model, test results and stock planning inputs |
 | [BI](bi) | Editable Power BI Desktop project, packaged Tableau workbook and their generators |
 | [Tests](tests) | Dashboard tests and exhaustive inventory comparisons |
 
@@ -76,11 +80,11 @@ Use the training dependencies to refit on the six pinned input files. The rebuil
 
 ```bash
 python -m pip install -r requirements-train.txt
-python build.py
-python docs/report.py
+python -m src.build
+python -m docs.report
 python verify.py --full
 ```
 
-Use `python build.py --render-only` to regenerate the BI projects from the bundled snapshot or `--analysis-only` to skip the reports.
+Use `python -m src.build --render-only` to regenerate the BI projects from the bundled snapshot or `--analysis-only` to skip the reports.
 
 **Attribution.** Independent educational project based on [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce). Data and adaptations are credited to Olist and shared under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). This historical study is unaffiliated with Olist.

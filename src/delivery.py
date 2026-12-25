@@ -4,7 +4,7 @@ import numpy as np
 from sklearn.metrics import roc_auc_score, average_precision_score, brier_score_loss
 from sklearn.linear_model import LogisticRegression
 from sklearn.feature_extraction import DictVectorizer
-from data import START,TEST,END
+from src.data import START,TEST,END
 
 def deliveries(items,orders):
     bundles=items.groupby('order_id').agg(sellers=('seller_id','nunique'),seller=('seller_id','first'),
