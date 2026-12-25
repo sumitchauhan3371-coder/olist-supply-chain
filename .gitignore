@@ -6,3 +6,5 @@ __pycache__/
 data/raw/
 *.twbr
 *.tmp
+.streamlit/secrets.toml
+.pytest_cache/

@@ -19,7 +19,7 @@ Weighted absolute percentage error (WAPE) is the sum of absolute category-week e
 
 ## Inventory optimisation
 
-Each category acts as one interchangeable pool. The initial stock is 85% of its next forecast rounded to units, and the stock slider scales that amount. The planner assumes the top-up is available now. The coverage slider gives the number of weeks until another supply opportunity. There is no fixed order fee, minimum lot or shared budget.
+Each category acts as one interchangeable pool. The initial stock is 85% of its next forecast rounded to units, and the stock slider scales that amount. The planner assumes the top-up is available now. The coverage slider gives the number of weeks until another supply opportunity. The unconstrained plan assumes no fixed order fee or minimum lot. The optional capacity limit counts units across all categories.
 
 For a coverage window of h weeks, take all consecutive blocks of h errors from the 24 validation and test weeks. Sum each block, subtract the average block sum, add h times the one-week forecast and multiply by the demand shock factor. Round to whole units with a zero floor. This yields 25 minus h equally weighted scenarios. Dependence, selection on validation errors and limited history make these sensitivity scenarios, not calibrated future probabilities.
 
@@ -31,7 +31,11 @@ median item price × (margin × max(D − S, 0) + excess charge × max(S − D, 
 
 Percentages are entered as fractions. The excess charge applies once at the end of the coverage period. Choose the smallest stock quantity at the empirical quantile margin / (margin + excess charge), subject to existing stock. The order is the positive difference between that choice and starting stock. Stockout risk counts scenarios where demand exceeds stock. Lost margin at risk excludes overage. Savings compare the expected total cost before and after replenishment. Results are in Brazilian reais and exclude purchase funding costs.
 
-The JavaScript validation independently searches all feasible integer stock levels up to the maximum scenario demand. Above this point additional units can only increase cost.
+The Python validation independently searches all feasible integer stock levels up to the maximum scenario demand. Above this point additional units can only increase cost.
+
+### Shared receiving capacity
+
+Each unit takes one slot. For a category with current stock level S, the next unit avoids the lost margin in scenarios above S and adds the excess charge in all other scenarios. Its expected benefit can only fall as stock rises. Rank all positive marginal benefits across categories, allocate up to the unit cap and stop when no remaining unit helps. This is exact under the equal-space, independent-cost assumption. Unequal carton sizes or a spending constraint would require a different optimiser.
 
 ## Delivery and sellers
 
@@ -45,4 +49,4 @@ A late carrier handoff uses the earliest item shipping deadline and the calendar
 
 ## Validation boundary
 
-The offline checks reconcile SQL, HTML, model outcomes, report bindings, embedded data, forecast windows and inventory calculations. Power BI files were checked against Microsoft report schemas and Tableau was opened with the Python Document API. Native DAX, Power Query and Tableau rendering still need a desktop check.
+The offline checks reconcile SQL, dashboard inputs, model outcomes, report bindings, embedded data, forecast windows and inventory calculations. Power BI files were checked against Microsoft report schemas and Tableau was opened with the Python Document API. Native DAX, Power Query and Tableau rendering still need a desktop check.

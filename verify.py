@@ -43,12 +43,8 @@ assert sum(int(p['order']) for p in obj['inventory'])==428
 assert min(obj['models'],key=lambda x:x['validation'])['selected']
 assert len(set(o['week'] for o in orders))==12
 assert all(isclose(x['error'],abs(x['forecast']-x['actual'])) for x in obj['demand'])
-html=(ROOT/'index.html').read_text(encoding='utf8')
-for path in ['src/app.js','src/style.css','src/engine.js','outputs/study.json']:
-    assert (ROOT/path).read_text(encoding='utf8') in html
 db.close()
 print('Verified SQL, dashboard payload, model evaluation and default orders.')
 subprocess.run([sys.executable,'bi/verify_bi.py'],cwd=ROOT,check=True)
 if '--full' in sys.argv:
-    subprocess.run(['node','tests/engine.test.js','--orders'],cwd=ROOT,input=json.dumps(orders).encode(),check=True)
-
+    subprocess.run([sys.executable,'-m','unittest','discover','-s','tests','-p','test_planning.py'],cwd=ROOT,check=True)

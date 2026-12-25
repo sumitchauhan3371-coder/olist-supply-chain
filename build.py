@@ -46,22 +46,17 @@ def build(raw):
     print(frames['inventory'].round(2).to_string(index=False))
     print(frames['destinations'].nlargest(5,'orders').to_string(index=False))
 
-def render():
-    html=(ROOT/'src/dashboard.html').read_text(encoding='utf8')
-    for tag,file in [('CSS','src/style.css'),('DATA','outputs/study.json'),('ENGINE','src/engine.js'),('APP','src/app.js')]:
-        html=html.replace('%%'+tag+'%%',(ROOT/file).read_text(encoding='utf8'))
-    (ROOT/'index.html').write_text(html,encoding='utf8',newline='\n')
-
 if __name__=='__main__':
     cli=argparse.ArgumentParser()
     cli.add_argument('--raw',type=Path,default=ROOT/'data/raw')
     cli.add_argument('--render-only',action='store_true')
     cli.add_argument('--analysis-only',action='store_true')
     args=cli.parse_args()
+    if args.render_only and args.analysis_only:
+        cli.error('Choose one build mode')
     if not args.render_only:
         build(args.raw)
     if not args.analysis_only:
-        render()
         from bi.build import build as make_reports
         make_reports()
 

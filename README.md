@@ -1,16 +1,39 @@
 # Relay · Olist supply chain planner
 
-[Open the private dashboard](https://relay-olist-sc3371.rationalcress128.chatgpt.site) · [Methods](docs/methods.md) · [Data sources](data/README.md) · [Power BI and Tableau](bi/README.md)
+[Methods](docs/methods.md) · [Data sources](data/README.md) · [Power BI and Tableau](bi/README.md)
 
 How many units should a marketplace have available before its next delivery, and which customer orders deserve an early check? Relay uses Olist's historical Brazilian marketplace data to answer both questions. It combines weekly demand forecasting, a stock simulator, order risk scoring and seller performance analysis.
 
-## Run without writing code
+## Explore the planner
 
-1. Choose **Code → Download ZIP**. On Windows, right-click the ZIP and choose **Extract All**.
-2. Double-click **index.html**. The planner, scoring model, charts and exports run offline in Chrome or Edge. No Python installation, account or API key is required for the offline app.
-3. Select **Health & beauty**. Move **Weeks until next supply** from 1 to 2. The suggested top-up changes from 65 to 251 units. Click the category name to see the scenarios behind the recommendation.
-4. Open **Delivery risk** and change the destination from Rio de Janeiro to São Paulo. Review the historical late rate for each score group. Open **Sellers** to compare dispatch and arrival measures.
-5. Choose **Export CSV** to save the current view. **Models** shows the evaluation periods, baseline errors and limitations.
+- **Replenishment** starts with 428 units across 12 categories. Cap incoming units at 200 to see the plan that minimises expected costs within that shared limit. Compare a different quantity in any category.
+- **Demand forecast** compares the selected model with a previous-week baseline. Choose one category or narrow the test window to inspect the difference.
+- **Delivery risk** uses the origin, destination, time promised, freight, value, weight, item count and weekend status. Historical rates show how the score groups performed.
+- **Sellers and routes** ranks sellers and state pairs by late-order volume. Adjust the minimum sample size and download the filtered data.
+- **Model results** shows validation and test errors alongside limits on how to interpret the scores.
+
+## Run the dashboard
+
+Use Python 3.12. Download the ZIP from **Code**, extract it and open a terminal in the directory containing `app.py`. On Windows, run these commands in PowerShell.
+
+```powershell
+py -3.12 -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\python -m streamlit run app.py
+```
+
+For macOS or Linux, use `python3.12 -m venv .venv` and replace `.venv\Scripts\python` with `.venv/bin/python`. Once installed, the app reads the bundled snapshot locally. No account, API key or data download is needed to explore it. Stop the server with Ctrl+C.
+
+## Verify the results
+
+Run in the same environment. On Windows, substitute `.venv\Scripts\python` for `python` below.
+
+```bash
+python verify.py
+python -m unittest discover -s tests -v
+```
+
+The tests rescore 17,671 orders, check 1,296 individual inventory scenarios by exhaustive search and compare the shared-capacity solution with all splits between two categories at 101 capacity levels.
 
 ## What the data shows
 
@@ -32,33 +55,23 @@ The estimated cost falls from R$4,462 to R$1,875 when 428 units are added immedi
 
 | Location | Contents |
 | --- | --- |
-| [src](src) | Data joins, forecasting, delay model, cost optimiser and browser app |
+| [src](src) | Data joins, forecasting, delay model, cost optimiser and shared capacity allocation |
 | [SQL](sql/analysis.sql) | SQLite views for sellers, routes, destination states, score groups and forecast error |
 | [Database](outputs/relay.sqlite) | Feature and result tables with pseudonymous seller keys. Customer IDs and addresses are omitted. |
-| [Outputs](outputs) | Eight CSV extracts and the browser data package |
+| [Outputs](outputs) | Eight CSV extracts and the Streamlit input snapshot |
 | [BI](bi) | Editable Power BI Desktop project, packaged Tableau workbook and their generators |
-| [Tests](tests) | Browser maths checks and exhaustive inventory comparisons |
+| [Tests](tests) | Dashboard tests and exhaustive inventory comparisons |
 
-## Verify the included files
+## Rebuild from source
 
-From the extracted folder on Windows run the following commands. The first uses only Python's standard library. The second also uses Node.js 20 or later to check all 17,671 risk scores and 1,296 inventory scenarios. No raw downloads are required.
+Use the training dependencies to refit on the six pinned input files. The rebuild verifies the source hashes. Back up any manual changes to the BI projects first.
 
-```powershell
-py verify.py
-py verify.py --full
+```bash
+python -m pip install -r requirements-train.txt
+python build.py
+python verify.py --full
 ```
 
-## Rebuild from the sources
-
-Use Python 3.11 or 3.12. The first rebuild requires a connection to the pinned CSV mirror. The script checks file hashes before parsing. Save any manual changes to the generated files separately.
-
-```powershell
-py -3.11 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe build.py
-.\.venv\Scripts\python.exe verify.py --full
-```
-
-For macOS or Linux use `python3 -m venv .venv` and the interpreter `.venv/bin/python`. The option `build.py --render-only` regenerates the dashboard and desktop reports from the existing study snapshot. The option `--analysis-only` updates just the model and datasets. See [validation details](docs/methods.md).
+Use `python build.py --render-only` to regenerate the BI projects from the bundled snapshot or `--analysis-only` to skip the reports.
 
 **Attribution.** Independent educational project based on [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce). Data and adaptations are credited to Olist and shared under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). This historical study is unaffiliated with Olist.
