@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="410" viewBox="0 0 1100 410">
+<title>Weekly Olist demand compared with one-week-ahead forecasts</title>
+<rect width="1100" height="410" rx="16" fill="#11273D"/>
+<g font-family="Arial, sans-serif" fill="white">
+<text x="40" y="47" font-size="25" font-weight="bold">Weekly unit demand across 12 categories</text>
+<text x="40" y="78" font-size="16" fill="#C6D6E8">June to August 2018 · rolling one-week forecasts</text>
+<line x1="477" y1="72" x2="510" y2="72" stroke="#62E0CE" stroke-width="4"/><text x="521" y="78" font-size="16">Actual</text>
+<line x1="608" y1="72" x2="641" y2="72" stroke="#FFB662" stroke-width="4"/><text x="652" y="78" font-size="16">Forecast</text>
+<path d="M91 343.0h638" stroke="#34516A"/><text x="78" y="348.0" text-anchor="end" font-size="15" fill="#C6D6E8">0</text>
+<path d="M91 286.5h638" stroke="#34516A"/><text x="78" y="291.5" text-anchor="end" font-size="15" fill="#C6D6E8">450</text>
+<path d="M91 230.0h638" stroke="#34516A"/><text x="78" y="235.0" text-anchor="end" font-size="15" fill="#C6D6E8">900</text>
+<path d="M91 173.5h638" stroke="#34516A"/><text x="78" y="178.5" text-anchor="end" font-size="15" fill="#C6D6E8">1,350</text>
+<path d="M91 117.0h638" stroke="#34516A"/><text x="78" y="122.0" text-anchor="end" font-size="15" fill="#C6D6E8">1,800</text>
+<text x="91" y="377" text-anchor="middle" font-size="14" fill="#C6D6E8">04 Jun</text>
+<text x="207" y="377" text-anchor="middle" font-size="14" fill="#C6D6E8">18 Jun</text>
+<text x="323" y="377" text-anchor="middle" font-size="14" fill="#C6D6E8">02 Jul</text>
+<text x="439" y="377" text-anchor="middle" font-size="14" fill="#C6D6E8">16 Jul</text>
+<text x="555" y="377" text-anchor="middle" font-size="14" fill="#C6D6E8">30 Jul</text>
+<text x="671" y="377" text-anchor="middle" font-size="14" fill="#C6D6E8">13 Aug</text>
+<text x="729" y="377" text-anchor="middle" font-size="14" fill="#C6D6E8">20 Aug</text>
+<polyline points="91,198.7 149,192.7 207,195.5 265,195.6 323,220.5 381,249.0 439,183.3 497,183.2 555,146.3 613,148.8 671,161.9 729,245.1" fill="none" stroke="#62E0CE" stroke-width="4"/>
+<circle cx="91" cy="198.7" r="4" fill="#62E0CE"/>
+<circle cx="149" cy="192.7" r="4" fill="#62E0CE"/>
+<circle cx="207" cy="195.5" r="4" fill="#62E0CE"/>
+<circle cx="265" cy="195.6" r="4" fill="#62E0CE"/>
+<circle cx="323" cy="220.5" r="4" fill="#62E0CE"/>
+<circle cx="381" cy="249.0" r="4" fill="#62E0CE"/>
+<circle cx="439" cy="183.3" r="4" fill="#62E0CE"/>
+<circle cx="497" cy="183.2" r="4" fill="#62E0CE"/>
+<circle cx="555" cy="146.3" r="4" fill="#62E0CE"/>
+<circle cx="613" cy="148.8" r="4" fill="#62E0CE"/>
+<circle cx="671" cy="161.9" r="4" fill="#62E0CE"/>
+<circle cx="729" cy="245.1" r="4" fill="#62E0CE"/>
+<polyline points="91,218.2 149,189.1 207,182.1 265,189.8 323,195.9 381,214.9 439,235.4 497,192.5 555,188.3 613,167.7 671,170.7 729,178.0" fill="none" stroke="#FFB662" stroke-width="4"/>
+<circle cx="91" cy="218.2" r="4" fill="#FFB662"/>
+<circle cx="149" cy="189.1" r="4" fill="#FFB662"/>
+<circle cx="207" cy="182.1" r="4" fill="#FFB662"/>
+<circle cx="265" cy="189.8" r="4" fill="#FFB662"/>
+<circle cx="323" cy="195.9" r="4" fill="#FFB662"/>
+<circle cx="381" cy="214.9" r="4" fill="#FFB662"/>
+<circle cx="439" cy="235.4" r="4" fill="#FFB662"/>
+<circle cx="497" cy="192.5" r="4" fill="#FFB662"/>
+<circle cx="555" cy="188.3" r="4" fill="#FFB662"/>
+<circle cx="613" cy="167.7" r="4" fill="#FFB662"/>
+<circle cx="671" cy="170.7" r="4" fill="#FFB662"/>
+<circle cx="729" cy="178.0" r="4" fill="#FFB662"/>
+<rect x="786" y="113" width="276" height="231" rx="14" fill="#1D3952"/>
+<text x="812" y="151" font-size="16" fill="#C6D6E8">Test error (WAPE)</text>
+<text x="812" y="211" font-size="46" font-weight="bold">23.7%</text>
+<text x="812" y="242" font-size="19" fill="#FFB662">Ridge regression</text>
+<text x="812" y="289" font-size="16" fill="#C6D6E8">Previous week baseline</text>
+<text x="812" y="320" font-size="24">26.1%</text></g></svg>

@@ -45,7 +45,7 @@ def inventory():
         st.write(f"Stockout frequency falls from **{row.stockout:.1%}** to **{row.residual:.1%}** "
                  f"across {25-weeks} demand scenarios." if row.stockout>row.residual else
                  f"Stockout frequency remains at **{row.stockout:.1%}** across {25-weeks} demand scenarios.")
-        st.caption(f"Estimated cost before ordering: R$ {row.cost:,.2f}. After ordering: R$ {row.after:,.2f}.")
+        st.caption(f"Estimated cost in Brazilian reais falls from {row.cost:,.2f} to {row.after:,.2f}." if row.order else f"Estimated cost remains {row.after:,.2f} Brazilian reais.")
         target = st.number_input("Try a different order quantity",0,10000,int(row.order),
                                  key=f"trial_{key}_{int(row.order)}")
         sample=scenarios(items[key],weeks,shock)
@@ -54,8 +54,11 @@ def inventory():
                  f"and stockout frequency is **{freq:.1%}**.")
         st.caption("This trial examines one category in isolation. It ignores any shared limit.")
     view=totals[["stock","requested","order","target","stockout","residual","after","saving"]]
+    view = view.rename(columns={"requested":"Requested", "stock":"On hand", "order":"Order",
+                                "target":"Total stock", "stockout":"Before", "residual":"After",
+                                "after":"Cost (R$)", "saving":"Saving (R$)"}).rename_axis("Category")
     st.dataframe(view.round(3),width="stretch")
-    st.caption("Requested units assume no capacity limit. Stockout and residual are scenario fractions before and after ordering.")
+    st.caption("Requested units assume no capacity limit. Before and after show the fraction of scenarios with a stockout.")
     ui.export(totals.reset_index(), "replenishment_plan", "Download plan")
 
 

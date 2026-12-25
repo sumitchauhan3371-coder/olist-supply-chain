@@ -1,8 +1,12 @@
 # Relay · Olist supply chain planner
 
+**Python · Streamlit · SQLite**   |   [Run locally](#run-the-dashboard)   |   [Test results](https://github.com/sumitchauhan3371-coder/olist-supply-chain/actions/workflows/test.yml)
+
 [Methods](docs/methods.md) · [Data sources](data/README.md) · [Power BI and Tableau](bi/README.md)
 
 How many units should a marketplace have available before its next delivery, and which customer orders deserve an early check? Relay uses Olist's historical Brazilian marketplace data to answer both questions. It combines weekly demand forecasting, a stock simulator, order risk scoring and seller performance analysis.
+
+![Demand by week and weighted forecast errors for ridge regression and a previous-week baseline](docs/demand.svg)
 
 ## Explore the planner
 
@@ -73,6 +77,7 @@ Use the training dependencies to refit on the six pinned input files. The rebuil
 ```bash
 python -m pip install -r requirements-train.txt
 python build.py
+python docs/report.py
 python verify.py --full
 ```
 
