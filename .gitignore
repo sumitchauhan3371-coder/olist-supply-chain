@@ -8,3 +8,4 @@ data/raw/
 *.tmp
 .streamlit/secrets.toml
 .pytest_cache/
+/preview.png
